@@ -1,0 +1,418 @@
+/* Client-facing sections use the portfolio's existing type, palette, and spacing. */
+.client-hero {
+  padding-top: 68px;
+}
+
+.client-hero h1 {
+  font-size: clamp(42px, 5.4vw, 78px);
+  line-height: 1.06;
+  letter-spacing: -3.8px;
+}
+
+.client-hero .hero-description {
+  max-width: 470px;
+  font-size: 16px;
+}
+
+.client-hero .hero-actions {
+  flex-wrap: wrap;
+  gap: 20px 26px;
+}
+
+.client-hero .hero-actions > a {
+  font-size: 14px;
+}
+
+.client-hero .hero-note p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.client-hero .hero-copy > .eyebrow {
+  font-size: 11px;
+  letter-spacing: .8px;
+}
+
+.nav-links > a {
+  font-size: 14px;
+}
+
+.services-section {
+  padding-block: 88px 0;
+}
+
+.client-section-heading {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 70px;
+}
+
+.client-section-heading > p {
+  max-width: 460px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.85;
+  padding-bottom: 4px;
+}
+
+.service-list {
+  margin-top: 42px;
+  border-top: 1px solid var(--line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr .85fr;
+  gap: 40px;
+  align-items: start;
+  padding-block: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.service-symbol {
+  color: var(--green);
+  width: 28px;
+  flex-shrink: 0;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.service-heading h3 {
+  font-size: 23px;
+  line-height: 1.35;
+  letter-spacing: -.6px;
+}
+
+.service-copy > p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.service-copy > .text-link {
+  font-size: 14px;
+  margin-top: 18px;
+}
+
+.service-deliverables {
+  margin: 0;
+  padding: 3px 0 0 22px;
+  list-style: none;
+  border-left: 1px solid var(--line);
+  color: #536247;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.service-deliverables li + li {
+  margin-top: 9px;
+}
+
+.consulting-page .work-heading > p {
+  width: 360px;
+  font-size: 16px;
+}
+
+.consulting-page .project-meta {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.consulting-page .project-description {
+  font-size: 16px;
+}
+
+.consulting-page .project-actions {
+  flex-wrap: wrap;
+  gap: 15px 24px;
+}
+
+.consulting-page .project-actions .text-link,
+.consulting-page .project-actions .button,
+.consulting-page .project-actions .repo-link {
+  font-size: 14px;
+}
+
+.project-card[id] {
+  scroll-margin-top: 120px;
+}
+
+.process-section {
+  background: #edf0e5;
+  border-block: 1px solid #dce1d1;
+  padding-block: 72px 56px;
+}
+
+.delivery-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  list-style: none;
+  margin: 42px 0 0;
+  padding: 0;
+}
+
+.delivery-steps li {
+  border-top: 2px solid #aebd95;
+  padding-top: 21px;
+}
+
+.delivery-steps h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -.4px;
+}
+
+.delivery-steps p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #626c57;
+  margin-top: 12px;
+}
+
+.engagement-note {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+  border-top: 1px solid #d0d8c3;
+  margin-top: 38px;
+  padding-top: 26px;
+}
+
+.engagement-note strong {
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  max-width: 400px;
+}
+
+.engagement-note p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #626c57;
+}
+
+.consulting-page .about-copy > p {
+  font-size: 16px;
+}
+
+.consulting-page .about-copy > p.about-lead {
+  font-size: 22px;
+}
+
+.consulting-page .hackathon-spotlight {
+  padding-top: 65px;
+  border-top: 1px solid var(--line);
+}
+
+.faq-section {
+  padding-block: 0 80px;
+}
+
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 90px;
+}
+
+.faq-layout h2 {
+  margin-top: 22px;
+}
+
+.faq-intro {
+  max-width: 330px;
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.client-faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.client-faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.client-faq-list summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  font-size: 17px;
+  line-height: 1.5;
+  padding-block: 23px;
+  cursor: pointer;
+}
+
+.client-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.client-faq-list .detail-toggle::before,
+.client-faq-list .detail-toggle::after {
+  background: var(--green);
+}
+
+.client-faq-list details > p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--muted);
+  padding: 0 30px 25px 0;
+}
+
+.contact-topline > .contact-location {
+  font: 11px/1.7 var(--mono);
+  letter-spacing: .5px;
+  color: #526444;
+}
+
+.contact-audience {
+  margin-top: 24px;
+  font-size: 14px;
+  color: #526444;
+}
+
+.consulting-page .contact-copy > p {
+  max-width: 410px;
+  font-size: 16px;
+}
+
+.consulting-page .contact-copy > .button {
+  font-size: 14px;
+  padding: 14px 20px;
+}
+
+.consulting-page .contact-copy > p.contact-next-step {
+  font-size: 13px;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+.consulting-page .email-row > a {
+  font-size: 14px;
+}
+
+.dialog-case-study h3 {
+  font-size: 17px;
+}
+
+.dialog-case-study p,
+.dialog-case-study li {
+  font-size: 16px;
+}
+
+.case-study-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+}
+
+.case-study-actions > a {
+  font-size: 14px;
+}
+
+.footer {
+  flex-wrap: wrap;
+}
+
+.footer > div {
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 13px;
+}
+
+.footer > p,
+.footer-byline {
+  font-size: 11px;
+}
+
+@media (max-width: 1100px) {
+  .service-row { gap: 28px; grid-template-columns: 1fr 1.2fr; }
+  .service-deliverables { grid-column: 1; border-left: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+  .service-deliverables li + li { margin-top: 0; }
+  .service-row .service-copy { grid-row: span 2; }
+  .client-hero .hero-copy > .eyebrow { font-size: 9px; }
+  .client-section-heading, .engagement-note { gap: 40px; }
+  .delivery-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .faq-layout { gap: 45px; }
+}
+
+@media (min-width: 701px) and (max-width: 920px) {
+  .client-hero h1 { font-size: clamp(38px, 5.2vw, 50px); letter-spacing: -2px; }
+  .client-hero .hero-description { font-size: 15px; }
+  .client-hero .hero-actions { gap: 16px; }
+  .client-hero .hero-actions > a { font-size: 13px; }
+  .client-hero .hero-note p { font-size: 11px; }
+  .nav-links > a { font-size: 13px; }
+  .consulting-page .work-heading { gap: 30px; }
+  .consulting-page .work-heading > p { width: 280px; }
+  .consulting-page .project-actions .text-link,
+  .consulting-page .project-actions .button,
+  .consulting-page .project-actions .repo-link { font-size: 13px; }
+  .consulting-page .contact-grid { gap: 40px; }
+  .consulting-page .contact-grid h2 { font-size: 52px; }
+}
+
+@media (max-width: 700px) {
+  .nav-links .nav-contact { grid-column: 1 / -1; margin-top: 5px; }
+  .nav-links > a { font-size: 14px; min-height: 44px; }
+  .client-hero { padding-top: 40px; }
+  .client-hero h1 { font-size: clamp(42px, 10.3vw, 68px); letter-spacing: -2px; }
+  .client-hero .hero-copy > .eyebrow { font-size: 10px; letter-spacing: .3px; margin-bottom: 22px; }
+  .client-hero .hero-description { font-size: 16px; }
+  .client-hero .hero-actions { gap: 20px 24px; }
+  .client-hero .hero-actions > a { font-size: 14px; }
+  .client-hero .hero-note p { font-size: 12px; }
+  .client-hero .hero-bottom { font-size: 8px; letter-spacing: .2px; gap: 15px; }
+  .services-section { padding-top: 60px; }
+  .services-section .section-topline,
+  .process-section .section-topline,
+  .consulting-page .work-section .section-topline { flex-wrap: wrap; gap: 10px; }
+  .client-section-heading { grid-template-columns: 1fr; gap: 22px; }
+  .client-section-heading > p { padding-bottom: 0; }
+  .service-list { margin-top: 30px; }
+  .service-row { grid-template-columns: 1fr; gap: 20px; padding-block: 29px; }
+  .service-heading { gap: 14px; }
+  .service-heading h3 { font-size: 24px; }
+  .service-heading h3 br { display: none; }
+  .service-symbol { font-size: 28px; }
+  .service-row .service-copy { grid-row: auto; }
+  .service-row .service-deliverables { grid-column: auto; display: block; border-left: 1px solid #cbd4bf; padding-left: 18px; font-size: 14px; }
+  .service-deliverables li + li { margin-top: 5px; }
+  .consulting-page .work-heading > p { width: auto; max-width: 440px; font-size: 16px; }
+  .consulting-page .project-meta { font-size: 10px; }
+  .consulting-page .featured-copy .project-description { font-size: 16px; }
+  .process-section { padding-block: 51px 44px; }
+  .delivery-steps { margin-top: 30px; grid-template-columns: 1fr; gap: 25px; }
+  .delivery-steps li { padding-top: 17px; }
+  .delivery-steps h3 { font-size: 21px; }
+  .delivery-steps p { margin-top: 10px; }
+  .engagement-note { grid-template-columns: 1fr; gap: 14px; margin-top: 30px; padding-top: 23px; }
+  .consulting-page .about-copy > p.about-lead { font-size: 21px; }
+  .consulting-page .hackathon-spotlight { padding-top: 43px; }
+  .faq-section { padding-bottom: 54px; }
+  .faq-layout { grid-template-columns: 1fr; gap: 30px; }
+  .faq-layout h2 { margin-top: 18px; }
+  .faq-intro { max-width: 440px; margin-top: 20px; }
+  .client-faq-list summary { font-size: 17px; padding-block: 20px; }
+  .client-faq-list details > p { padding-right: 10px; }
+  .contact-topline { flex-wrap: wrap; gap: 13px; }
+  .contact-topline > .contact-location { font-size: 10px; }
+  .consulting-page .contact-grid h2 { font-size: clamp(37px, 9.5vw, 58px); letter-spacing: -1.6px; }
+  .contact-audience { margin-top: 20px; }
+  .contact-grid { gap: 27px; }
+  .consulting-page .contact-copy > p { margin-bottom: 21px; }
+  .footer { gap: 18px; }
+  .footer > div { gap: 12px 20px; }
+}

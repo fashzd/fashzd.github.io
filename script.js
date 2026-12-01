@@ -53,24 +53,46 @@ if (systemPanel) {
 }
 
 document.querySelector(".project-filters")?.removeAttribute("hidden");
-document.querySelectorAll("[data-filter]").forEach((button) => {
-  button.addEventListener("click", () => {
-    let count = 0;
-    document.querySelectorAll("[data-category]").forEach((card) => {
-      card.hidden = button.dataset.filter !== "all" && card.dataset.category !== button.dataset.filter;
-      if (!card.hidden) count += 1;
-    });
-    document.querySelectorAll("[data-filter]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    document.querySelector(".project-count").textContent = `${count} selected project${count === 1 ? "" : "s"}`;
+function filterProjects(filter) {
+  let count = 0;
+  document.querySelectorAll("[data-category]").forEach((card) => {
+    card.hidden = filter !== "all" && card.dataset.category !== filter;
+    if (!card.hidden) count += 1;
   });
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+  });
+  document.querySelector(".project-count").textContent = `${count} selected project${count === 1 ? "" : "s"}`;
+}
+document.querySelectorAll("[data-filter]").forEach((button) => {
+  button.addEventListener("click", () => filterProjects(button.dataset.filter));
+});
+
+// A service link must still reach its example after the visitor filters the work.
+function revealLinkedProject(hash) {
+  if (!hash.startsWith("#project-")) return null;
+  const project = document.getElementById(hash.slice(1));
+  if (!project?.matches(".project-card[hidden]")) return null;
+  filterProjects("all");
+  return project;
+}
+document.querySelectorAll('a[href^="#project-"]').forEach((link) => {
+  link.addEventListener("click", () => revealLinkedProject(link.hash));
+});
+revealLinkedProject(window.location.hash);
+window.addEventListener("hashchange", () => {
+  const project = revealLinkedProject(window.location.hash);
+  project?.scrollIntoView({ block: "start" });
 });
 
 const projectDetails = {
   bb8: {
     title: "BB-8 Desktop Assistant",
-    kicker: "01 / AGENTIC DESKTOP APPLICATION",
-    intro: "A context-aware desktop assistant built with Electron, React, and Node.js. Conversation, persistent memory, local files, and Notion knowledge come together in an interface designed around human control.",
+    kicker: "INDEPENDENT PRODUCT / DESKTOP AI ASSISTANT",
+    intro: "An independent desktop product exploring how an AI assistant can work with a person’s existing tools and knowledge. It brings conversation, memory, local files, and Notion into one workspace, with human approval for connected actions.",
     challenge: "Make an AI assistant useful beyond a single chat. It needs relevant context, connected knowledge, and a clear boundary between suggesting an action and carrying it out.",
+    contribution: "Designed and built the desktop application, AI integration, context and memory controls, Notion MCP connection, and approval flows. Iterated on the interface, testing, and macOS packaging.",
+    demonstrates: ["Conversations can use local files, persistent memory, and connected Notion knowledge.", "The user can configure AI settings and manage the assistant’s context.", "Approval-based tool workflows keep the user involved in connected actions."],
     decisions: ["Persistent memory and local file context for source-aware conversations.", "Notion connectivity through MCP and approval-based desktop workflows.", "Secure API key handling and separation between the renderer and main process.", "Iterative UX refinement, testing, and packaging for macOS."],
     repo: "https://github.com/fashzd/BB-8-Agentic-APP",
     screenshots: [
@@ -83,9 +105,11 @@ const projectDetails = {
   },
   triage: {
     title: "Triage Copilot",
-    kicker: "02 / PROPERTY MANAGEMENT WORKFLOW",
+    kicker: "MVP / DEMO · US PROPERTY MANAGEMENT",
     intro: "A review-first maintenance triage MVP for U.S. residential property management teams. Tenant messages become structured urgency, category, trade, missing information, resident replies, and dispatch summaries.",
     challenge: "Give property coordinators a consistent way to make sense of unstructured maintenance reports, while prioritizing emergency detection and keeping dispatch decisions in human hands.",
+    contribution: "Designed and implemented the workflow end to end: the model-backed triage pipeline, emergency rules, persistent ticket and audit storage, and the coordinator’s inbox and review workspace.",
+    demonstrates: ["Incoming maintenance reports become structured triage proposals and reply drafts.", "A coordinator can edit, approve, or reject the proposed output.", "Tickets and review decisions remain available in the work queue and audit history."],
     decisions: ["Deterministic emergency rules alongside OpenAI-backed model integration.", "Fallback behavior and structured-output validation.", "Persistent tickets, work queues, review decisions, and audit storage.", "A coordinator workspace for editing, approving, or rejecting the proposed output."],
     repo: "https://github.com/fashzd/Tirage_Copilot_LMM_Property-Manager-DEMO-",
     screenshots: [
@@ -98,9 +122,11 @@ const projectDetails = {
   },
   support: {
     title: "Customer Support Copilot",
-    kicker: "03 / FULL-STACK INTERNAL AI APPLICATION",
-    intro: "An ecommerce support copilot for human operators. It classifies inbound tickets, drafts suggested replies, identifies missing information, and recommends escalation while preserving review history.",
+    kicker: "PORTFOLIO PROJECT / ECOMMERCE SUPPORT",
+    intro: "A full-stack portfolio application for an ecommerce support workflow. It helps an operator move from an incoming ticket to a suggested response, with classification, missing-information checks, escalation guidance, and human review.",
     challenge: "Help a support agent get from an incoming ticket to a safe, reviewable reply. Model output needs to be constrained, validated, and traceable before an operator relies on it.",
+    contribution: "Defined the product scope and output contracts, then built the interface, prompts, Node.js API, validation and fallback paths, SQLite persistence, review history, and sample-ticket QA flows.",
+    demonstrates: ["Tickets produce structured analysis, response drafts, and escalation guidance.", "Operators can record a review action and return to the saved review history.", "Sample tickets and fallback handling make the workflow available for QA and exploration."],
     decisions: ["Structured JSON output contracts with JSON Schema-based backend validation.", "Traceable fallbacks when the model returns invalid output.", "Node.js API endpoints and SQLite-backed review and action history.", "Sample-ticket QA flows, automated tests, and a lightweight vanilla JavaScript interface."],
     repo: "https://github.com/fashzd/LLM_APP_Customer_Support_COPILOT",
     screenshots: [
@@ -134,12 +160,31 @@ function openProject(projectId, trigger) {
   dialog.querySelector("[data-dialog-kicker]").textContent = project.kicker;
   dialog.querySelector("[data-dialog-intro]").textContent = project.intro;
   dialog.querySelector("[data-dialog-repo]").href = project.repo;
+  const enquirySubject = `AI engineering enquiry — ${project.title}`;
+  const enquiryBody = `Hi Fatin,\n\nI saw your ${project.title} case study and would like to discuss a project.\n\nOur workflow or product:\n\nWhat we want to improve:\n\nTimeline and team time zone:\n`;
+  dialog.querySelector("[data-dialog-enquiry]").href = `mailto:fatinruhul@gmail.com?subject=${encodeURIComponent(enquirySubject)}&body=${encodeURIComponent(enquiryBody)}`;
   const challenge = document.createElement("div");
   const challengeTitle = document.createElement("h3");
-  challengeTitle.textContent = "The challenge";
+  challengeTitle.textContent = "The business problem";
   const challengeCopy = document.createElement("p");
   challengeCopy.textContent = project.challenge;
   challenge.append(challengeTitle, challengeCopy);
+  const contribution = document.createElement("div");
+  const contributionTitle = document.createElement("h3");
+  contributionTitle.textContent = "My contribution";
+  const contributionCopy = document.createElement("p");
+  contributionCopy.textContent = project.contribution;
+  contribution.append(contributionTitle, contributionCopy);
+  const behavior = document.createElement("div");
+  const behaviorTitle = document.createElement("h3");
+  behaviorTitle.textContent = "What the build demonstrates";
+  const outcomes = document.createElement("ul");
+  project.demonstrates.forEach((outcome) => {
+    const item = document.createElement("li");
+    item.textContent = outcome;
+    outcomes.append(item);
+  });
+  behavior.append(behaviorTitle, outcomes);
   const engineering = document.createElement("div");
   const engineeringTitle = document.createElement("h3");
   engineeringTitle.textContent = "Engineering decisions";
@@ -150,7 +195,7 @@ function openProject(projectId, trigger) {
     decisions.append(item);
   });
   engineering.append(engineeringTitle, decisions);
-  dialog.querySelector("[data-dialog-case-study]").replaceChildren(challenge, engineering);
+  dialog.querySelector("[data-dialog-case-study]").replaceChildren(challenge, contribution, behavior, engineering);
   const tabs = dialog.querySelector(".gallery-tabs");
   tabs.replaceChildren();
   project.screenshots.forEach((screenshot, index) => {
@@ -244,7 +289,7 @@ if (copyButton && window.isSecureContext && navigator.clipboard?.writeText) {
 
 document.querySelector("[data-year]").textContent = String(new Date().getFullYear());
 if ("IntersectionObserver" in window) {
-  const sections = document.querySelectorAll("#top, #projects, #hackathons, #skills, #about, #certifications, #contact");
+  const sections = document.querySelectorAll("#top, #services, #projects, #process, #skills, #about, #certifications, #hackathons, #faq, #contact");
   let observer;
   function observeSections() {
     observer?.disconnect();
