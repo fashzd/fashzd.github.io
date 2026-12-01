@@ -2,9 +2,9 @@
 
 ## Website positioning
 
-The website presents Fatin as an independent AI engineer and consultant for US SaaS teams and software agencies. Preserve the existing visual identity. Lead with three offers: AI agents and knowledge assistants, support and operations automation, and AI product engineering. Describe proposed delivery steps and make contact possible through the existing email address.
+Fatin is a self-employed engineer based in Madrid and available for contract backend engineering, AI development, and AI optimization. The homepage explains what teams can hire him to do and gives them a direct email link.
 
-Public case studies distinguish independent products, MVP/demo work, and portfolio applications. Use verified implementation behavior and contributions, with no invented customers, ROI, testimonials, or production performance claims. Courses and hackathons remain supporting evidence. Business registration, specific US call hours, a booking URL, and a LinkedIn URL have not been confirmed for publication.
+List the public projects alphabetically with equal space for each. Their descriptions draw on the project notes below. The account-wide GitHub contribution graph, course credentials, and hackathon records provide further context for visitors who want it.
 
 ## About Me: Fatin
 

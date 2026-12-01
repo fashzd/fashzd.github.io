@@ -25,65 +25,21 @@ document.addEventListener("keydown", (event) => {
   }
 });
 document.addEventListener("click", (event) => {
-  if (!event.target.closest(".nav")) closeMenu();
+  if (!event.target.closest(".site-nav")) closeMenu();
 });
-window.matchMedia("(min-width: 701px)").addEventListener("change", closeMenu);
+window.matchMedia("(min-width: 661px)").addEventListener("change", closeMenu);
 
-const systemPanel = document.querySelector(".system-panel");
-if (systemPanel) {
-  const stageDescriptions = {
-    context: "Ground every response in the right files, memory, and knowledge.",
-    reason: "Connect the model to the right tools, with clear output contracts.",
-    action: "Keep people in control. Review and approve before taking action.",
-  };
-  document.querySelector(".system-controls").hidden = false;
-  document.querySelectorAll("[data-stage-button]").forEach((button) => {
-    button.addEventListener("click", () => {
-      systemPanel.dataset.stage = button.dataset.stageButton;
-      document.querySelectorAll("[data-stage-button]").forEach((item) => {
-        item.setAttribute("aria-pressed", String(item === button));
-      });
-      const marker = document.createElement("span");
-      marker.className = "description-marker";
-      marker.setAttribute("aria-hidden", "true");
-      marker.textContent = "↳";
-      document.querySelector("[data-stage-description]").replaceChildren(marker, document.createTextNode(stageDescriptions[button.dataset.stageButton]));
-    });
-  });
+// Keep the previously published section links useful after moving the archives.
+if (document.querySelector('.intro')) {
+  const archivePaths = { '#certifications': 'courses.html#certifications', '#hackathons': 'hackathons.html' };
+  function followSectionLink() {
+    const hash = window.location.hash;
+    if (archivePaths[hash]) window.location.replace(archivePaths[hash]);
+    if (hash === '#process' || hash === '#faq') document.getElementById('process').open = true;
+  }
+  followSectionLink();
+  window.addEventListener('hashchange', followSectionLink);
 }
-
-document.querySelector(".project-filters")?.removeAttribute("hidden");
-function filterProjects(filter) {
-  let count = 0;
-  document.querySelectorAll("[data-category]").forEach((card) => {
-    card.hidden = filter !== "all" && card.dataset.category !== filter;
-    if (!card.hidden) count += 1;
-  });
-  document.querySelectorAll("[data-filter]").forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
-  });
-  document.querySelector(".project-count").textContent = `${count} selected project${count === 1 ? "" : "s"}`;
-}
-document.querySelectorAll("[data-filter]").forEach((button) => {
-  button.addEventListener("click", () => filterProjects(button.dataset.filter));
-});
-
-// A service link must still reach its example after the visitor filters the work.
-function revealLinkedProject(hash) {
-  if (!hash.startsWith("#project-")) return null;
-  const project = document.getElementById(hash.slice(1));
-  if (!project?.matches(".project-card[hidden]")) return null;
-  filterProjects("all");
-  return project;
-}
-document.querySelectorAll('a[href^="#project-"]').forEach((link) => {
-  link.addEventListener("click", () => revealLinkedProject(link.hash));
-});
-revealLinkedProject(window.location.hash);
-window.addEventListener("hashchange", () => {
-  const project = revealLinkedProject(window.location.hash);
-  project?.scrollIntoView({ block: "start" });
-});
 
 const projectDetails = {
   bb8: {
@@ -105,8 +61,8 @@ const projectDetails = {
   },
   triage: {
     title: "Triage Copilot",
-    kicker: "MVP / DEMO · US PROPERTY MANAGEMENT",
-    intro: "A review-first maintenance triage MVP for U.S. residential property management teams. Tenant messages become structured urgency, category, trade, missing information, resident replies, and dispatch summaries.",
+    kicker: "MVP / DEMO · PROPERTY MANAGEMENT",
+    intro: "A review-first maintenance triage MVP for residential property management teams. Tenant messages become structured urgency, category, trade, missing information, resident replies, and dispatch summaries.",
     challenge: "Give property coordinators a consistent way to make sense of unstructured maintenance reports, while prioritizing emergency detection and keeping dispatch decisions in human hands.",
     contribution: "Designed and implemented the workflow end to end: the model-backed triage pipeline, emergency rules, persistent ticket and audit storage, and the coordinator’s inbox and review workspace.",
     demonstrates: ["Incoming maintenance reports become structured triage proposals and reply drafts.", "A coordinator can edit, approve, or reject the proposed output.", "Tickets and review decisions remain available in the work queue and audit history."],
@@ -288,27 +244,3 @@ if (copyButton && window.isSecureContext && navigator.clipboard?.writeText) {
 }
 
 document.querySelector("[data-year]").textContent = String(new Date().getFullYear());
-if ("IntersectionObserver" in window) {
-  const sections = document.querySelectorAll("#top, #services, #projects, #process, #skills, #about, #certifications, #hackathons, #faq, #contact");
-  let observer;
-  function observeSections() {
-    observer?.disconnect();
-    // A one-pixel reading line below the sticky header, independent of screen width.
-    const readingLine = 120;
-    const bottomInset = Math.max(0, window.innerHeight - readingLine - 1);
-    observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        document.querySelectorAll("[data-nav]").forEach((link) => {
-          const active = link.dataset.section === entry.target.id || link.getAttribute("href") === `#${entry.target.id}`;
-          link.classList.toggle("is-current", active);
-          if (active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      });
-    }, { rootMargin: `-${readingLine}px 0px -${bottomInset}px 0px`, threshold: 0 });
-    sections.forEach((section) => observer.observe(section));
-  }
-  observeSections();
-  window.addEventListener("resize", observeSections);
-}
